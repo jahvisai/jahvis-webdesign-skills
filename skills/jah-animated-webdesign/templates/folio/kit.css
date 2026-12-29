@@ -1,0 +1,207 @@
+/* FOLIO kit . An editorial print-magazine site:
+   newsprint paper, ink, one spot colour (the brand), a serif display face. The business is
+   published as its own magazine: covers orbit in the hero, collapse into this issue, and the
+   issue turns a page for every [data-spread] section. Square like print; buttons are pills.
+   The page sets: --paper --paper-2 --ink --ink-2 --ink-3 --brand --serif --sans */
+:root{
+  --paper:#f3f1ec;--paper-2:#e9e6df;--ink:#14171c;--ink-2:#474d57;--ink-3:#6f7580;
+  --brand:#0099d8;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Inter Tight',system-ui,sans-serif;
+  --rule:color-mix(in srgb,var(--ink) 16%,transparent);
+  --brand-deep:color-mix(in srgb,var(--brand) 78%,var(--ink));
+  --wrap:1360px;--gut:clamp(20px,4vw,56px);--ease:cubic-bezier(.22,1,.36,1);--mast-h:102px;
+  --c-bg:var(--paper);--c-ink:var(--ink);--c-mute:var(--ink-3);--c-line:var(--rule);--c-accent:var(--ink);--c-accent-ink:var(--paper);--c-radius:4px;
+  color-scheme:light;
+}
+html{background:var(--paper);scroll-padding-top:var(--mast-h)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .34 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+.taha-gl{z-index:1}
+main,.foot{position:relative;z-index:2}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+
+/* masthead */
+.mast{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .6s var(--ease)}
+.mast.is-hidden{transform:translateY(-38px)}
+.mast__top{display:flex;justify-content:space-between;align-items:center;gap:16px;height:38px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--rule)}
+.mast__top a{text-decoration:none;color:var(--ink);white-space:nowrap;flex:none}
+.mast__top>span:first-child{min-width:0}
+.mast__top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mast__bar{display:flex;align-items:center;gap:28px;height:64px;border-bottom:1.5px solid var(--ink)}
+.mast__logo{font-family:var(--serif);font-weight:800;font-size:1.6rem;letter-spacing:-.03em;text-decoration:none;line-height:1;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.mast__logo img{height:40px;width:auto}
+.mast__nav{display:flex;gap:30px;margin:0 auto}
+.mast__nav a{text-decoration:none;font-weight:500;font-size:.96rem;position:relative;padding:10px 0}
+.mast__nav a::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--brand);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.mast__nav a:hover::after,.mast__nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:46px;height:46px;border:1.5px solid var(--ink);border-radius:50%;position:relative;margin-left:auto}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:25px}
+.menu-open .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:45;background:var(--paper);padding:calc(var(--mast-h) + 28px) var(--gut) 32px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.menu-open .menu{opacity:1;visibility:visible}
+.menu a{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,9vw,3.4rem);letter-spacing:-.03em;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--rule);min-height:44px}
+.menu .menu-foot{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+.menu .menu-foot a{font-family:var(--sans);font-size:1.05rem;font-weight:600;letter-spacing:0;border:0;padding:0}
+@media (max-width:1000px){.mast__nav,.mast__bar .btn{display:none}.burger{display:block}.mast__top .hide-m{display:none}}
+
+/* folio indicator */
+.folio{position:fixed;left:var(--gut);bottom:22px;z-index:40;display:flex;align-items:baseline;gap:12px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-3);pointer-events:none;opacity:0;transition:opacity .5s}
+.folio.is-on{opacity:1}
+.folio__n{font-family:var(--serif);font-size:1.6rem;letter-spacing:0;color:var(--ink);font-weight:700}
+@media (max-width:1000px){.folio{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);position:relative;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),transform .2s var(--ease),border-color .4s;white-space:nowrap}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--brand);border-radius:inherit;transform:scale(0,1);transform-origin:right;transition:transform .55s var(--ease)}
+.btn:hover::before{transform:scale(1,1);transform-origin:left}
+.btn:hover{color:var(--brand-ink,#fff);border-color:var(--brand)}
+.btn:active{transform:scale(.97)}
+.btn--ink{background:var(--ink);color:var(--paper)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:.92rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.link{display:inline-block;font-weight:600;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid var(--ink);transition:color .3s,border-color .3s}
+.link::after{content:' \2192';display:inline-block;transition:transform .4s var(--ease)}
+.link:hover{color:var(--brand-deep);border-color:var(--brand)}
+.link:hover::after{transform:translateX(5px)}
+
+/* type */
+.h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.8rem,1.4rem + 5.2vw,6.6rem);line-height:.96;letter-spacing:-.035em;text-wrap:balance}
+.h1 em,.h2 em{font-style:italic;font-weight:400;color:var(--brand-deep)}
+.h2{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,1.3rem + 3vw,4.2rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem);line-height:1.18;letter-spacing:-.01em}
+.lede{font-size:clamp(1.06rem,1rem + .3vw,1.22rem);color:var(--ink-2);margin-top:24px;max-width:52ch}
+.kicker{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.sec__no{display:flex;align-items:baseline;gap:14px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink-3);padding-bottom:14px;margin-bottom:30px;border-bottom:1.5px solid var(--ink)}
+.sec__no em{font-family:var(--serif);font-style:italic;font-size:1.9rem;letter-spacing:0;color:var(--brand-deep);font-weight:400;text-transform:none}
+
+/* cover (hero) */
+.cover{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-top:calc(var(--mast-h) + 30vh);padding-bottom:clamp(40px,6vw,72px)}
+.cover__inner{position:relative;z-index:2}
+.cover__kicker{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:18px}
+.cover__title{max-width:12ch}
+.cover__foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-top:30px;padding-top:22px;border-top:1.5px solid var(--ink)}
+.cover__foot p{max-width:46ch;color:var(--ink-2)}
+@media (max-width:760px){.cover{padding-top:calc(var(--mast-h) + 34vh)}.cover__foot{grid-template-columns:1fr}}
+
+/* spreads: copy on the left, the magazine on the right (desktop) */
+.sec{position:relative;padding:clamp(96px,12vw,170px) 0}
+.sec .col{max-width:min(620px,48%)}
+.sec.full .col{max-width:none}
+@media (max-width:1000px){.sec .col{max-width:none}}
+.dropcap::first-letter{float:left;font-family:var(--serif);font-weight:700;font-size:4.4em;line-height:.82;margin:.06em .1em 0 0;color:var(--brand-deep)}
+.body{margin-top:26px;color:var(--ink-2);max-width:60ch}
+.body p+p{margin-top:16px}
+.pull{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.6rem,1.1rem + 1.8vw,2.6rem);line-height:1.18;letter-spacing:-.015em;margin-top:40px;padding-left:22px;border-left:3px solid var(--brand);max-width:22ch}
+.pull cite{display:block;margin-top:14px;font-family:var(--sans);font-style:normal;font-size:.9rem;font-weight:600;color:var(--ink-3)}
+.toc{margin-top:36px;border-top:1.5px solid var(--ink)}
+.toc li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+.toc .pg{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--brand-deep)}
+.toc b{font-family:var(--serif);font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
+.toc p{grid-column:2/-1;color:var(--ink-2);font-size:.96rem}
+.toc .tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:36px}
+.fact{background:var(--paper);padding:24px}
+.fact b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,1.6rem + 2.4vw,3.6rem);line-height:1;letter-spacing:-.03em}
+.fact span{display:block;margin-top:8px;color:var(--ink-2);font-size:.95rem}
+
+/* gallery strip (full width, horizontal) */
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--gut) 18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.strip figure{flex:0 0 auto;width:clamp(240px,30vw,420px);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+.strip figcaption{margin-top:10px;font-size:.88rem;color:var(--ink-3)}
+
+/* reviews as letters to the editor */
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border-top:1.5px solid var(--ink);margin-top:36px}
+.letter{padding:28px 24px 28px 0;border-bottom:1px solid var(--rule)}
+.letter blockquote{font-family:var(--serif);font-size:1.15rem;line-height:1.5}
+.letter cite{display:block;margin-top:14px;font-style:normal;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.letter .stars{color:var(--brand-deep);letter-spacing:2px}
+
+/* back cover (closing CTA): inverted */
+.backcover{background:var(--ink);color:var(--paper);padding:clamp(96px,12vw,170px) 0}
+.backcover .h1{color:var(--paper);max-width:14ch}
+.backcover .h1 em{color:color-mix(in srgb,var(--brand) 70%,#fff)}
+.backcover .lede{color:color-mix(in srgb,var(--paper) 76%,transparent)}
+.backcover .btn{border-color:var(--paper);color:var(--paper)}
+.backcover .btn--ink{background:var(--paper);color:var(--ink)}
+.backcover .btn:hover{color:var(--brand-ink,#fff)}
+.backcover .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:56px;padding-top:28px;border-top:1px solid color-mix(in srgb,var(--paper) 22%,transparent)}
+.backcover .info h4{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:color-mix(in srgb,var(--paper) 58%,transparent);margin-bottom:10px}
+.backcover .info a{text-decoration:none;font-family:var(--serif);font-size:1.3rem;word-break:break-word}
+.backcover .info a:hover{color:color-mix(in srgb,var(--brand) 70%,#fff)}
+.hours{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours td{padding:7px 0;border-bottom:1px solid var(--rule)}
+.backcover .hours td{border-color:color-mix(in srgb,var(--paper) 16%,transparent)}
+.hours td:last-child{text-align:right;opacity:.8}
+
+/* inner pages */
+.page-head{padding-top:calc(var(--mast-h) + clamp(56px,9vw,130px));padding-bottom:clamp(40px,6vw,80px);border-bottom:1.5px solid var(--ink)}
+.page-head .h1{max-width:14ch}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-family:var(--serif);font-weight:600;font-size:1.25rem;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--brand-deep);font-size:1.5rem;line-height:1;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;color:var(--ink-2);max-width:64ch}
+
+/* footer */
+.foot{border-top:1.5px solid var(--ink);padding:44px 0 34px;background:var(--paper)}
+.foot__grid{display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:28px}
+.foot__logo{font-family:var(--serif);font-weight:800;font-size:2rem;letter-spacing:-.03em;text-decoration:none}
+.foot h4{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:12px}
+.foot ul{display:flex;flex-direction:column;gap:6px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--brand-deep)}
+.foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-3)}
+@media (max-width:860px){.foot__grid{grid-template-columns:1fr 1fr}.foot__grid>:first-child{grid-column:1/-1}}
+@media (max-width:480px){.foot__grid{grid-template-columns:1fr}}
+
+/* print layer: spot colour, heavy rules, ghost numerals (in the top padding, never behind copy) and drawn-in lines so the issue feels
+   designed, not plain. Pure CSS on the classes above; nothing here sits over the magazine. */
+body{background:radial-gradient(70vw 70vw at 86% 18%,color-mix(in srgb,var(--brand) 9%,transparent),transparent 70%) fixed no-repeat,var(--paper)}
+.cover__kicker{display:flex;width:fit-content;align-items:center;gap:12px;color:var(--ink)}
+.cover__kicker::before{content:'';width:36px;height:3px;background:var(--brand);flex:none}
+main .page{counter-reset:spread}
+.sec[data-spread]{counter-increment:spread}
+.sec[data-spread]>.wrap{position:relative}
+.sec[data-spread]>.wrap::before{content:counter(spread,decimal-leading-zero);position:absolute;left:calc(var(--gut) - .04em);bottom:100%;z-index:-1;font-family:var(--serif);font-style:italic;font-weight:800;font-size:clamp(5.5rem,3rem + 8.6vw,10.5rem);line-height:.8;letter-spacing:-.05em;color:color-mix(in srgb,var(--brand) 7%,transparent);-webkit-text-stroke:1.5px color-mix(in srgb,var(--brand) 34%,transparent);pointer-events:none}
+.sec__no{border-bottom:0;padding-bottom:20px;background:linear-gradient(var(--ink),var(--ink)) left bottom/100% 3px no-repeat,linear-gradient(var(--ink),var(--ink)) left calc(100% - 6px)/100% 1px no-repeat}
+[data-jv-reveal] .sec__no{background-size:0 3px,0 1px;transition:background-size 1.2s var(--ease) .1s}
+[data-jv-reveal].in .sec__no{background-size:100% 3px,100% 1px}
+.sec__no em{background:var(--brand-deep);color:var(--paper);padding:.04em .3em .02em;font-size:1.6rem;line-height:1.1}
+.dropcap::first-letter{background:var(--brand-deep);color:var(--paper);padding:.08em .14em .02em;margin:.1em .14em 0 0;font-size:3.9em}
+.toc{border-top-width:3px}
+.toc li{transition:background .35s var(--ease),padding .35s var(--ease)}
+.toc li:hover{background:color-mix(in srgb,var(--brand) 8%,transparent);padding-inline:12px}
+.toc b{display:flex;align-items:baseline;gap:12px;min-width:0}
+.toc b::after{content:'';flex:1;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 28%,transparent);transform:translateY(-.25em)}
+.toc .pg{font-size:1.6rem;font-weight:400}
+.pull{position:relative;max-width:min(100%,560px);border-left:0;background:var(--brand-deep);color:var(--paper);padding:clamp(64px,7vw,84px) clamp(24px,3.4vw,40px) clamp(26px,3.4vw,36px);box-shadow:10px 10px 0 var(--ink)}
+.pull::before{content:'\201C';position:absolute;top:.02em;left:.32em;font-size:3.4em;line-height:1;font-style:normal;color:color-mix(in srgb,var(--paper) 42%,transparent)}
+.pull cite{color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.facts{border-top:3px solid var(--ink)}
+.fact b{color:var(--brand-deep)}
+.fact:first-child{background:var(--ink);color:var(--paper)}
+.fact:first-child b{color:color-mix(in srgb,var(--brand) 55%,#fff)}
+.fact:first-child span{color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.letter blockquote::before{content:'\201C';display:block;font-size:3rem;line-height:.8;color:var(--brand-deep)}
+.page-head{border-bottom-width:3px;position:relative}
+.page-head::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:1px;background:var(--ink)}
+.backcover{position:relative;overflow:hidden;border-top:10px solid var(--brand)}
+/* ticker: a spot-colour strap of real service names between the cover and the first spread */
+.ticker{position:relative;z-index:3;background:var(--brand-deep);color:var(--paper);border-block:1.5px solid var(--ink);padding:16px 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,1rem + 1.2vw,2rem);line-height:1.2}
+.ticker .mq-track{gap:0}
+.ticker .mq-track>span{display:inline-flex;align-items:center;gap:30px;padding-right:30px}
+.ticker .mq-track>span::after{content:'\2726';font-style:normal;font-size:.62em;opacity:.8}
+@media (prefers-reduced-motion:reduce){[data-jv-reveal] .sec__no{transition:none;background-size:100% 3px,100% 1px}}
+
+/* no WebGL: a printed cover block stands in for the 3D magazine */
+.mag-fallback{display:none}
+.no-webgl .mag-fallback{display:block;position:absolute;right:var(--gut);top:calc(var(--mast-h) + 4vh);width:min(30vw,340px);aspect-ratio:420/543;background:var(--ink);color:var(--paper);padding:22px;box-shadow:0 30px 60px -30px rgba(20,23,28,.6);transform:rotate(3deg)}
+.no-webgl .mag-fallback b{display:block;font-family:var(--serif);font-weight:800;font-size:2.2rem;line-height:.9;letter-spacing:-.03em;border-bottom:3px solid var(--brand);padding-bottom:10px}
+@media (max-width:760px){.no-webgl .mag-fallback{width:44vw;right:var(--gut);top:calc(var(--mast-h) + 3vh)}}
+@media (prefers-reduced-motion:reduce){.btn,.btn::before,.mast,.menu{transition:none}}

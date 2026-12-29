@@ -1,0 +1,90 @@
+/* taha-animated-mockup: shared base. Inlined before the template kit.css.
+   Every template sets these chat/popup tokens in its own kit.css:
+   --c-bg (panel), --c-ink (text), --c-mute, --c-line, --c-accent, --c-accent-ink, --c-radius */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;overflow-x:clip;min-height:100vh}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:inherit}
+button{font:inherit;color:inherit;appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nowrap{white-space:nowrap}
+
+/* Pages (hash router). Only one .page is visible at a time. */
+.page{display:block}
+.page.is-entering{animation:taha-page-in .55s cubic-bezier(.23,1,.32,1) both}
+@keyframes taha-page-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Hero entrance: [data-in] 1..5, html.go added after two frames by runtime.js */
+[data-in]{opacity:0;transform:translateY(22px);transition:opacity .38s cubic-bezier(.23,1,.32,1),transform .38s cubic-bezier(.23,1,.32,1)}
+html.go [data-in]{opacity:1;transform:none}
+[data-in="1"]{transition-delay:0ms}[data-in="2"]{transition-delay:110ms}[data-in="3"]{transition-delay:220ms}[data-in="4"]{transition-delay:330ms}[data-in="5"]{transition-delay:440ms}
+[data-words] .w{display:inline-block;white-space:nowrap;opacity:0;transform:translateY(.45em);transition:opacity .5s cubic-bezier(.23,1,.32,1),transform .5s cubic-bezier(.23,1,.32,1)}
+html.go [data-words] .w{opacity:1;transform:none}
+
+/* Section reveals */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.23,1,.32,1),transform .7s cubic-bezier(.23,1,.32,1)}
+[data-reveal].in{opacity:1;transform:none}
+[data-stagger]>*{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
+[data-stagger].in>*{opacity:1;transform:none}
+[data-stagger].in>*:nth-child(2){transition-delay:70ms}[data-stagger].in>*:nth-child(3){transition-delay:140ms}[data-stagger].in>*:nth-child(4){transition-delay:210ms}[data-stagger].in>*:nth-child(5){transition-delay:280ms}[data-stagger].in>*:nth-child(6){transition-delay:350ms}[data-stagger].in>*:nth-child(n+7){transition-delay:420ms}
+
+/* Marquee: runtime duplicates the track once */
+[data-marquee]{overflow:hidden;white-space:nowrap}
+[data-marquee] .mq-track{display:inline-flex;gap:inherit;animation:taha-mq var(--mq-speed,38s) linear infinite;will-change:transform}
+[data-marquee]:hover .mq-track{animation-play-state:paused}
+@keyframes taha-mq{to{transform:translateX(-50%)}}
+
+/* Fixed WebGL stage (created by the engines) */
+.taha-gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;pointer-events:none;z-index:0}
+html.no-webgl .taha-gl{display:none}
+
+/* ---------- Chat bubble (data-jv-chat) ---------- */
+.tchat-btn{position:fixed;right:18px;bottom:18px;z-index:80;width:58px;height:58px;border-radius:50%;background:var(--c-accent);color:var(--c-accent-ink);display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);transition:transform .18s cubic-bezier(.23,1,.32,1)}
+.tchat-btn:hover{transform:translateY(-2px)}
+.tchat-btn:active{transform:translateY(1px)}
+.tchat-btn svg{width:26px;height:26px}
+.tchat{position:fixed;right:18px;bottom:88px;z-index:81;width:min(360px,calc(100vw - 36px));max-height:min(520px,68vh);display:flex;flex-direction:column;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-line);border-radius:var(--c-radius,16px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;transform-origin:bottom right;transition:opacity .22s cubic-bezier(.23,1,.32,1),transform .22s cubic-bezier(.23,1,.32,1)}
+.tchat[aria-hidden="true"]{opacity:0;transform:translateY(10px) scale(.97);pointer-events:none;visibility:hidden}
+.tchat-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--c-line);font-weight:600}
+.tchat-hd small{display:block;font-weight:400;color:var(--c-mute);font-size:.8rem}
+.tchat-x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:1.3rem;line-height:1}
+.tchat-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:.95rem;line-height:1.45}
+.tmsg{max-width:86%;padding:10px 13px;border-radius:14px;background:color-mix(in srgb,var(--c-ink) 8%,transparent)}
+.tmsg a{color:inherit;font-weight:600}
+.tmsg.me{align-self:flex-end;background:var(--c-accent);color:var(--c-accent-ink)}
+.tmsg.typing{display:flex;gap:4px;align-items:center}
+.tmsg.typing i{width:6px;height:6px;border-radius:50%;background:var(--c-mute);animation:taha-dot 1s infinite}
+.tmsg.typing i:nth-child(2){animation-delay:.15s}.tmsg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes taha-dot{0%,100%{opacity:.25}50%{opacity:1}}
+.tchat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.tchat-chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--c-line);font-size:.85rem}
+.tchat-chips button:hover{border-color:var(--c-accent)}
+.tchat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--c-line)}
+.tchat-form input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--c-line);background:transparent;color:inherit;font:inherit}
+.tchat-form button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--c-accent);color:var(--c-accent-ink);font-weight:600}
+
+/* ---------- Book/Call popup (data-jv-popup) ---------- */
+.tpop{position:fixed;left:18px;bottom:18px;z-index:79;width:min(340px,calc(100vw - 110px));padding:18px 18px 16px;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-line);border-radius:var(--c-radius,16px);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transition:opacity .3s cubic-bezier(.23,1,.32,1),transform .3s cubic-bezier(.23,1,.32,1)}
+.tpop[aria-hidden="true"]{opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden}
+.tpop b{display:block;font-size:1.05rem;margin-bottom:4px;padding-right:36px}
+.tpop p{font-size:.92rem;color:var(--c-mute);margin-bottom:12px}
+.tpop a.tpop-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--c-accent);color:var(--c-accent-ink);font-weight:600;text-decoration:none}
+.tpop-x{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;font-size:1.2rem}
+
+@media (max-width:520px){
+  .tpop{left:12px;bottom:12px;width:calc(100vw - 96px)}
+  .tchat-btn{right:12px;bottom:12px}
+  .tchat{right:12px;bottom:80px;width:calc(100vw - 24px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  [data-in],[data-words] .w,[data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important}
+  [data-marquee] .mq-track{animation:none}
+  .page.is-entering{animation:none}
+  .tchat,.tpop{transition:none}
+}
+@media (scripting:none){[data-in],[data-words] .w,[data-reveal],[data-stagger]>*{opacity:1;transform:none}}

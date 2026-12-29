@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-template="counsel">
+<head>
+<!-- template: counsel | why: calm premium privacy app for Mac, dark and people-first -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bantify | Hold a key, talk, and your words get typed</title>
+<meta name="description" content="Bantify for Mac: hold a key and speak, and clean text lands where you were typing. Speech recognition runs on your Mac.">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<!-- taha:kit:css counsel -->
+<style>
+:root{--bg:#05070e;--bg-2:#0a1016;--ink:#eef2f5;--ink-2:#b7c2cb;--ink-3:#7d8a95;--brand:#2e9bff;--display:'Sora',system-ui,sans-serif;--text:'Manrope',system-ui,sans-serif}
+.brandmark .mk img{width:100%;height:100%;display:block;border-radius:inherit}
+kbd{font-family:var(--text);font-size:.85em;font-weight:600;padding:.1em .5em;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink);white-space:nowrap}
+.demo{max-width:720px;margin:40px auto 0;border-radius:22px;background:rgba(10,16,22,.72);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;text-align:left}
+.demo-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:var(--ink-3)}
+.demo-bar i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14)}
+.demo-bar span{margin-left:10px}
+.demo-body{padding:28px 26px 34px;min-height:150px;font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:var(--ink)}
+.demo-key{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:var(--ink-2)}
+.demo-key kbd{animation:hold 6s infinite}
+.demo-text span{opacity:0;animation:land 6s infinite}
+@keyframes hold{0%,8%{box-shadow:none;border-color:rgba(255,255,255,.18)}10%,55%{box-shadow:0 0 18px var(--brand);border-color:var(--brand)}57%,100%{box-shadow:none;border-color:rgba(255,255,255,.18)}}
+@keyframes land{0%,58%{opacity:0;transform:translateY(4px)}62%,92%{opacity:1;transform:none}100%{opacity:0}}
+.demo-note{font-size:13px;color:var(--ink-3);margin-top:14px;text-align:center}
+.notes2{display:grid;gap:18px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));text-align:left}
+.notes2 p{color:var(--ink-2);line-height:1.6}
+.notes2 b{color:var(--ink)}
+.applist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.applist li{display:flex;gap:12px;align-items:baseline;line-height:1.45}
+.applist b{min-width:7.5em;color:var(--ink)}
+.applist span{color:var(--ink-2);font-size:15px}
+.plans{display:grid;gap:18px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));text-align:left}
+.plan .price{font-family:var(--display);font-size:clamp(40px,6vw,56px);font-weight:600;color:var(--ink);line-height:1.1;margin:10px 0 4px}
+.plan .per{color:var(--ink-2)}
+.plan .btn{margin-top:22px}
+.save{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brand);color:var(--brand-ink,#04121f);vertical-align:middle}
+.trial{margin-top:24px;color:var(--ink-2);line-height:1.6;max-width:62ch;margin-left:auto;margin-right:auto}
+@media (prefers-reduced-motion:reduce){.demo-text span{opacity:1;animation:none}.demo-key kbd{animation:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="hd" data-header>
+  <div class="wrap">
+    <a class="brandmark" href="#/"><span class="mk"><img src="/mark.svg" alt=""></span>Bantify</a>
+    <nav class="nav" aria-label="Main"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#price">Price</a><a href="#questions">Questions</a></nav>
+    <a class="btn btn--brand" href="/subscribe?plan=monthly">Start free trial</a>
+    <button class="burger" type="button" data-menu aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu">
+  <a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#price">Price</a><a href="#questions">Questions</a>
+  <div class="menu-foot"><a href="/subscribe?plan=monthly">Start free trial</a><span>For Mac with Apple Silicon, macOS 15 or newer</span></div>
+</nav>
+
+<main id="main">
+<div class="page" data-page="home" data-title="Home">
+  <section class="hero" id="hero" data-form="name">
+    <div class="wrap"><div class="copy">
+      <p class="eyebrow" data-in="1">Bantify for Mac</p>
+      <h1 class="h1" data-in="2" data-words>Hold a key and talk. Your words get typed.</h1>
+      <p class="lede" data-in="3">Hold <kbd>fn</kbd> and speak. Let go, and the text lands where you were typing. Speech recognition runs on your Mac.</p>
+      <div class="btns" data-in="4">
+        <a class="btn btn--brand btn-primary" href="/subscribe?plan=monthly">Start free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+      <div class="chips" data-in="5"><span class="chip"><i></i>Mac with Apple Silicon, macOS 15 or newer</span><span class="chip"><b>7 days</b> free, then $9.99 a month or $95 a year</span></div>
+    </div></div>
+  </section>
+
+  <section class="sec" id="demo" data-form="wave" data-dim="0.35" data-jv-reveal>
+    <div class="wrap">
+      <p class="eyebrow">See it work</p>
+      <h2 class="h2" data-reveal>Speak, let go, and the text is there</h2>
+      <div class="demo" role="img" aria-label="Illustration: a note window. The fn key lights up while held, then a typed sentence appears in the note.">
+        <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>Notes.txt</span></div>
+        <div class="demo-body" aria-hidden="true">
+          <div class="demo-key"><kbd>fn</kbd> held while you talk</div>
+          <p class="demo-text"><span>Thanks for the draft.</span> <span style="animation-delay:.25s">I will send my notes by Friday.</span></p>
+        </div>
+      </div>
+      <p class="demo-note">Illustration. The sentence is an example of what someone might say.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="how" data-form="helix" data-dim="0.35" data-jv-reveal>
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2" data-reveal>Three steps, in any app on the list</h2>
+      <div class="panels" data-stagger>
+        <div class="panel"><span class="ic">01</span><h3 class="h3">Hold the key</h3><p>Press and hold <kbd>fn</kbd> or <kbd>Right Option</kbd>.</p></div>
+        <div class="panel"><span class="ic">02</span><h3 class="h3">Speak</h3><p>Say what you want typed, while you keep holding.</p></div>
+        <div class="panel"><span class="ic">03</span><h3 class="h3">Let go</h3><p>The text goes into the field you were in when you started.</p></div>
+      </div>
+      <div class="notes2">
+        <p><b>Cancel any time.</b> Press <kbd>Esc</kbd> before you let go and nothing is typed.</p>
+        <p><b>It only pastes where you started.</b> If you switch away first, it does not paste. Your text waits in History with a Copy button.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="privacy" data-form="orbit" data-dim="0.3" data-jv-reveal>
+    <div class="wrap">
+      <p class="eyebrow">Privacy</p>
+      <h2 class="h2" data-reveal>Your voice is turned into text on your own Mac</h2>
+      <div class="panels" data-stagger>
+        <div class="panel"><span class="ic">01</span><h3 class="h3">Audio is never saved</h3><p>Audio is held in memory while you talk. It is never written to disk.</p></div>
+        <div class="panel"><span class="ic">02</span><h3 class="h3">Speech recognition</h3><p>Runs on your Mac. Once the speech model is downloaded, it works offline.</p></div>
+        <div class="panel"><span class="ic">03</span><h3 class="h3">History stays with you</h3><p>Every dictation is saved on your Mac, searchable, with copy, delete and export. Nothing is stored on a server.</p></div>
+        <div class="panel"><span class="ic">04</span><h3 class="h3">License check</h3><p>The app checks in with Bantify about once a day near renewal. It sends only your license key, never your text or audio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene is-right" id="apps" data-form="globe" data-jv-reveal>
+    <div class="wrap"><div class="copy">
+      <p class="eyebrow">Where it works</p>
+      <h2 class="h2">Tested and working in 8 apps</h2>
+      <p class="lede">An app goes on this list only after a repeated, recorded test passes in it.</p>
+      <ul class="applist">
+        <li><b>TextEdit</b><span>Plain and rich text documents, also in full screen</span></li>
+        <li><b>Script Editor</b><span>Script document</span></li>
+        <li><b>Chrome</b><span>Text boxes and web editors</span></li>
+        <li><b>Safari</b><span>Text boxes and web editors</span></li>
+        <li><b>VS Code</b><span>Code editor and built-in terminal</span></li>
+        <li><b>Obsidian</b><span>Note editor</span></li>
+        <li><b>Terminal</b><span>Command line</span></li>
+        <li><b>Slack</b><span>Search box</span></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="sec" id="price" data-form="nebula" data-dim="0.3" data-jv-reveal>
+    <div class="wrap">
+      <p class="eyebrow">Price</p>
+      <h2 class="h2" data-reveal>One plan, paid monthly or yearly</h2>
+      <div class="plans" data-stagger>
+        <div class="panel plan"><span class="ic">Monthly</span><p class="price">$9.99</p><p class="per">a month. Cancel any time.</p><a class="btn btn--brand" href="/subscribe?plan=monthly">Start free trial</a></div>
+        <div class="panel plan"><span class="ic">Yearly</span><p class="price">$95 <span class="save">Save 20%</span></p><p class="per">a year.</p><a class="btn btn--brand" href="/subscribe?plan=yearly">Subscribe yearly</a></div>
+      </div>
+      <p class="trial">Start with a 7-day free trial. A card is needed to start the trial. Cancel any time before day 8 and you pay nothing.</p>
+    </div>
+  </section>
+
+  <section class="sec faq" id="questions" data-form="wave" data-dim="0.3" data-jv-reveal>
+    <div class="wrap"><p class="eyebrow">Questions</p>
+      <details><summary>Does it need the internet?</summary><p>To download the speech model, then for a short license check near renewal. Dictation itself works offline.</p></details>
+      <details><summary>Does it send anything to Bantify?</summary><p>Only your license key, about once a day near renewal. Never your text or audio.</p></details>
+      <details><summary>Is my voice recorded or saved?</summary><p>No. Audio is held in memory while you talk and is never written to disk. Only the text is saved, in History on your Mac.</p></details>
+      <details><summary>Which Macs does it run on?</summary><p>Macs with Apple Silicon, on macOS 15 or newer. It asks for Microphone, Accessibility and Input Monitoring permission the first time you open it.</p></details>
+      <details><summary>What happens if I switch apps while it is working?</summary><p>It does not paste. The text waits in History, where you can copy it.</p></details>
+      <details><summary>How do I stop a dictation I do not want?</summary><p>Press Esc before you let go of the key. Nothing is typed.</p></details>
+      <details><summary>Which key do I hold?</summary><p>Fn or Right Option. Hold it while you speak, then let go.</p></details>
+      <details><summary>How does the free trial work?</summary><p>You use it free for 7 days. A card is needed to start the trial. Cancel any time before day 8 and you pay nothing. After that it is $9.99 a month or $95 a year.</p></details>
+    </div>
+  </section>
+
+  <section class="scene is-center" data-form="name" data-jv-reveal>
+    <div class="wrap"><div class="copy">
+      <h2 class="h2">Try it free for 7 days.</h2>
+      <p class="lede">Then $9.99 a month or $95 a year.</p>
+      <div class="btns" style="margin-top:32px;justify-content:center"><a class="btn btn--brand" href="/subscribe?plan=monthly">Start free trial</a><a class="btn" href="/subscribe?plan=yearly">Subscribe yearly</a></div>
+    </div></div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brandmark" href="#/"><span class="mk"><img src="/mark.svg" alt=""></span>Bantify</a><p class="ink3" style="margin-top:14px;max-width:34ch">Hold a key, speak, and the text lands where you were typing. On your Mac.</p></div>
+      <div><h4>Page</h4><ul><li><a href="#how">How it works</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#price">Price</a></li><li><a href="#questions">Questions</a></li></ul></div>
+      <div><h4>Plans</h4><ul><li><a href="/subscribe?plan=monthly">Monthly</a></li><li><a href="/subscribe?plan=yearly">Yearly</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>&copy; <span data-year>2026</span> Bantify</span><span>For Mac with Apple Silicon</span></div>
+  </div>
+</footer>
+
+<div data-jv-chat hidden></div><div data-jv-popup hidden></div>
+<script type="application/json" id="taha-site">{"name":"Bantify","short_name":"Bantify","industry":"Mac app","industry_noun":"trial","phone":"","address":"","city":"","hours":[],"services":["Voice to text","History on your Mac","Works offline"],"photos":[],"booking_url":null}</script>
+<!-- taha:kit:js counsel -->
+</body>
+</html>
