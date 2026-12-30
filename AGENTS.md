@@ -9,15 +9,14 @@ A cloud, Slack or teammate session sees only this repo, so the estate-wide hard 
   our own failures, under 150 words.
 - A client email opens with the ask or the facts we need in its first line or two (no thank-you, "got it" or
   re-confirming opener), covers one subject, and reads like a person wrote it (full text `client-comms.md`).
-- Any email is a NEW email with its own subject line, unless all four are true of the old thread (Eli, 2026-12-29): it is
-  about exactly the same subject; everyone in To and Cc was on the last message the other side wrote there; nothing in it
-  sounds private; it is under 30 days old. Unsure means new. Never add a person to a thread, never reply all without reading
-  every name, and never tell a reader what somebody shared with fewer people. Run `jah_email_thread_check.py` first
-  (`client-comms.md`, "Old thread or new email").
+- Any email is a NEW email unless the old thread has the same subject, the same people, nothing private and is under 30 days
+  old. Unsure means new. Never add a person to a thread or tell a reader what somebody shared with fewer people. Open
+  `client-comms.md` first ("Old thread or new email" has the four tests and the check to run).
 - Anything a client reads (a plan, page, report or form) never names our internal tools or what they could not do: a
   gap becomes a field for the client to fill in or an action item with an owner.
 - Replicating a reference: its style overrides a style default; only identity rules outrank it.
 - Never commit an absolute `/Users/<name>/` path; say which Macs got an install.
 - A check that scanned 0 items is not a pass. Read a check's result as its exit code on its own line, never through a pipe.
+- Eli approves each post before it goes live or is scheduled (the `jah-guard-live-actions` hook asks him in Claude Code).
 - A delegated session or subagent never switches on live publishing or an automation on a real account; the account owner does.
 <!-- <<< jah-rules-canon:hard-stops <<< -->
